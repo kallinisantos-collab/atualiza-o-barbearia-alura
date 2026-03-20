@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia Estilo Premium | São Paulo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS MODERNO - TEMA AZUL E PRATA */
+        :root {
+            --cor-primaria: #0a2540;
+            --cor-secundaria: #c0c0c0;
+            --cor-destaque: #1a3a5c;
+            --cor-texto: #ffffff;
+            --cor-fundo: #051829;
+            --cor-cinza: #f5f5f5;
+            --cor-azul-claro: #1e5a96;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            scroll-behavior: smooth;
+        }
+
+        /* HEADER - DESIGN PREMIUM AZUL */
+        header {
+            background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-destaque) 100%);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--cor-secundaria);
+            box-shadow: 0 4px 15px rgba(192, 192, 192, 0.2);
+        }
+
+        .caixa {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header img {
+            height: 50px;
+            width: auto;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-transform: uppercase;
+            color: var(--cor-texto);
+            font-weight: 700;
+            font-size: 13px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--cor-secundaria);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--cor-secundaria);
+        }
+
+        /* SEÇÕES */
+        section {
+            padding: 100px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .titulo-principal {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            position: relative;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--cor-texto);
+        }
+
+        .titulo-principal::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--cor-secundaria), transparent);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        /* HOME - SOBRE */
+        #home {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            background: linear-gradient(135deg, rgba(30, 90, 150, 0.1) 0%, transparent 100%);
+            border-radius: 15px;
+            padding: 80px 40px;
+        }
+
+        .principal-texto {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .principal-texto h1 {
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            color: var(--cor-texto);
+        }
+
+        .principal-texto p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .principal-texto strong {
+            color: var(--cor-secundaria);
+            font-weight: 700;
+        }
+
+        .principal-texto em {
+            color: var(--cor-secundaria);
+            font-style: italic;
+            font-size: 18px;
+        }
+
+        .utensilios {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(192, 192, 192, 0.3);
+            border: 2px solid var(--cor-secundaria);
+            transition: transform 0.3s ease;
+        }
+
+        .utensilios:hover {
+            transform: scale(1.05);
+        }
+
+        /* PRODUTOS - CARDS PREMIUM */
+        #produtos {
+            background: var(--cor-destaque);
+            border-radius: 15px;
+        }
+
+        .lista-produtos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            list-style: none;
+        }
+
+        .produto-card {
+            background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-destaque) 100%);
+            border: 2px solid var(--cor-secundaria);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .produto-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(192, 192, 192, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .produto-card:hover::before {
+            left: 100%;
+        }
+
+        .produto-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 50px rgba(192, 192, 192, 0.4);
+        }
+
+        .produto-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .produto-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .produto-card h2 {
+            font-size: 24px;
+            margin: 20px 0 15px;
+            color: var(--cor-texto);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .produto-card p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .produto-preco {
+            font-size: 28px;
+            font-weight: 700;
+            margin-top: 20px;
+            color: var(--cor-secundaria);
+            text-shadow: 0 2px 10px rgba(192, 192, 192, 0.3);
+        }
+
+        /* CONTATO - FORMULÁRIO */
+        #contato {
+            background: linear-gradient(135deg, rgba(30, 90, 150, 0.1) 0%, transparent 100%);
+            border-radius: 15px;
+        }
+
+        .contato-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        form {
+            background: var(--cor-primaria);
+            padding: 40px;
+            border-radius: 15px;
+            border: 2px solid var(--cor-secundaria);
+        }
+
+        form label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--cor-secundaria);
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .input-padrao {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 25px;
+            border: 1px solid var(--cor-secundaria);
+            border-radius: 8px;
+            background: var(--cor-destaque);
+            color: var(--cor-texto);
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .input-padrao:focus {
+            outline: none;
+            border-color: var(--cor-secundaria);
+            box-shadow: 0 0 15px rgba(192, 192, 192, 0.3);
+            background: var(--cor-primaria);
+        }
+
+        textarea.input-padrao {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .enviar {
+            background: linear-gradient(135deg, var(--cor-secundaria), #a9a9a9);
+            color: var(--cor-primaria);
+            font-weight: 700;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .enviar:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(192, 192, 192, 0.4);
+        }
+
+        .enviar:active {
+            transform: scale(0.98);
+        }
+
+        /* HORÁRIOS */
+        .horarios {
+            background: var(--cor-primaria);
+            padding: 40px;
+            border-radius: 15px;
+            border: 2px solid var(--cor-secundaria);
+        }
+
+        .horarios h3 {
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: var(--cor-texto);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* TABELA */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table th, table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--cor-secundaria);
+            text-align: left;
+        }
+
+        thead {
+            background: var(--cor-destaque);
+        }
+
+        thead th {
+            color: var(--cor-secundaria);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        tbody td {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        tbody tr:hover {
+            background: rgba(192, 192, 192, 0.1);
+        }
+
+        /* FOOTER */
+        footer {
+            background: linear-gradient(135deg, var(--cor-primaria) 0%, var(--cor-destaque) 100%);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 3px solid var(--cor-secundaria);
+            margin-top: 100px;
+        }
+
+        footer img {
+            height: 40px;
+            margin-bottom: 20px;
+        }
+
+        .copyright {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        /* RESPONSIVO */
+        @media (max-width: 768px) {
+            .contato-container {
+                grid-template-columns: 1fr;
+            }
+
+            .caixa {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            #home {
+                flex-direction: column-reverse;
+                padding: 60px 20px;
+            }
+
+            .titulo-principal {
+                font-size: 2em;
+            }
+
+            .lista-produtos {
+                grid-template-columns: 1fr;
+            }
+
+            form, .horarios {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="caixa">
+            <h1><img src="assets/img/logo.jpg" alt="Logo Barbearia Estilo Premium"></h1>
+            <nav>
+                <ul>
+                    <li><a href="#home">Sobre</a></li>
+                    <li><a href="#produtos">Serviços</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="home">
+            <div class="principal-texto">
+                <h1 class="titulo-principal">Barbearia Estilo Premium</h1>
+                <p>Bem-vindo à <strong>Barbearia Estilo Premium</strong>, localizada no coração de São Paulo, na região da Vila Mariana. Desde 2020, somos referência em cortes modernos, design de barba e tratamentos premium para homens que valorizam qualidade e estilo.</p>
+                <br>
+                <p>Nossa equipe é composta por barbeiros experientes, certificados e sempre atualizados com as tendências mais recentes do mercado internacional de grooming.</p>
+                <br>
+                <p><em>"Transformamos aparência em confiança. Seu estilo é nossa paixão."</em></p>
+            </div>
+            <img class="utensilios" src="assets/img/cabelo_barba.jpg" alt="Profissional de Barbearia">
+        </section>
+
+        <section id="produtos">
+            <h2 class="titulo-principal">Nossos Serviços Premium</h2>
+            <ul class="lista-produtos">
+                <li class="produto-card">
+                    <img src="assets/img/cabelo.jpg" alt="Corte de Cabelo Profissional">
+                    <h2>Corte de Cabelo</h2>
+                    <p>Corte personalizado com técnicas modernas, tesoura ou máquina. Inclui acabamento e styling profissional.</p>
+                    <p class="produto-preco">R$ 65,00</p>
+                </li>
+                <li class="produto-card">
+                    <img src="assets/img/barba.jpg" alt="Design e Corte de Barba">
+                    <h2>Design de Barba</h2>
+                    <p>Modelagem profissional, desenho de contorno e tratamento. Inclui hidratação e condicionamento premium.</p>
+                    <p class="produto-preco">R$ 45,00</p>
+                </li>
+                <li class="produto-card">
+                    <img src="assets/img/cabelo_barba.jpg" alt="Pacote Completo">
+                    <h2>Pacote Completo</h2>
+                    <p>Experiência completa: corte de cabelo + design de barba + tratamento facial + styling final.</p>
+                    <p class="produto-preco">R$ 99,00</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="contato">
+            <h2 class="titulo-principal">Agende Seu Atendimento</h2>
+            <div class="contato-container">
+                <form>
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" class="input-padrao" placeholder="Seu nome" required>
+
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" class="input-padrao" placeholder="seu@email.com" required>
+
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone" class="input-padrao" placeholder="(11) 99999-9999" required>
+
+                    <label for="servico">Serviço Desejado</label>
+                    <select id="servico" class="input-padrao" required>
+                        <option value="">Selecione um serviço</option>
+                        <option value="corte">Corte de Cabelo</option>
+                        <option value="barba">Design de Barba</option>
+                        <option value="completo">Pacote Completo</option>
+                    </select>
+
+                    <label for="mensagem">Mensagem</label>
+                    <textarea id="mensagem" class="input-padrao" placeholder="Deixe sua mensagem aqui..." required></textarea>
+
+                    <input type="submit" value="Agendar Agora" class="enviar">
+                </form>
+
+                <div class="horarios">
+                    <h3>Informações da Loja</h3>
+                    
+                    <h4 style="color: var(--cor-secundaria); margin-top: 25px; margin-bottom: 10px;">📍 Localização</h4>
+                    <p style="margin-bottom: 20px;">Rua das Flores, 1250<br>Vila Mariana - São Paulo, SP<br>CEP: 04018-030</p>
+
+                    <h4 style="color: var(--cor-secundaria); margin-top: 25px; margin-bottom: 10px;">📞 Contato</h4>
+                    <p style="margin-bottom: 20px;">(11) 3456-7890<br>WhatsApp: (11) 99876-5432<br>estilo@premium.com.br</p>
+
+                    <h4 style="color: var(--cor-secundaria); margin-top: 25px; margin-bottom: 10px;">🕐 Horário de Funcionamento</h4>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Dia</th>
+                                <th>Horário</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Segunda a Sexta</td><td>09h às 20h</td></tr>
+                            <tr><td>Sábado</td><td>09h às 18h</td></tr>
+                            <tr><td>Domingo</td><td>Fechado</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <img src="assets/img/logo-branco.jpg" alt="Logo Barbearia Estilo Premium">
+        <p class="copyright">&copy; Copyright Barbearia Estilo Premium - 2024 | Todos os direitos reservados</p>
+    </footer>
+
+</body>
+</html>
